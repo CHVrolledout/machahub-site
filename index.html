@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MachaHub: find your mate</title>
+  <meta name="description" content="Find your mate. Do more together. Flatmates, activity mates, co-founders and travel mates in India, matched on how you live." />
+  <meta name="theme-color" content="#F8F3E9" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta property="og:title" content="MachaHub: find your mate" />
+  <meta property="og:description" content="Flatmates, activity mates, co-founders and travel mates, matched on how you live." />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Colours from brand/tokens.json. Light only: the landing page has no theme switch.
+       Contrast rules: charcoal body text; cream/white text only on teal; coral is a fill, never under text. */
+    :root {
+      --teal: #146C68; --coral: #FF705E; --cream: #F8F3E9; --charcoal: #243B3A; --lime: #D8E875;
+      --card: #FFFFFF; --muted: #5A6B69; --line: #E2DACB; --tint: #E3EFEC; --peach: #F2DCC8;
+      --radius-card: 18px; --radius-btn: 16px;
+      --heading: 'Poppins', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--cream); color: var(--charcoal); font: 400 16px/1.55 var(--body); }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--heading); margin: 0; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.08; font-weight: 700; }
+    h2 { font-size: clamp(26px, 4.5vw, 36px); line-height: 1.15; font-weight: 700; }
+    h3 { font-size: 18px; line-height: 1.3; font-weight: 600; }
+    p { margin: 0; }
+    .lead { font-size: 18px; color: var(--muted); }
+    .eyebrow { font: 600 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+
+    /* Header */
+    header { padding: 16px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; }
+    .wordmark { font: 700 22px/1 var(--heading); letter-spacing: -0.02em; }
+    .wordmark span { color: var(--teal); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px;
+      border-radius: var(--radius-btn); font: 600 16px/1 var(--body); text-decoration: none; border: 1px solid transparent; }
+    .btn-primary { background: var(--teal); color: var(--cream); }
+    .btn-primary:hover { background: #0F5753; }
+    .btn-ghost { border-color: var(--line); background: var(--card); color: var(--charcoal); }
+    .btn-small { min-height: 44px; padding: 0 18px; font-size: 15px; }
+    .btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+
+    /* Hero */
+    .hero { padding: 32px 0 56px; }
+    .hero .wrap { display: grid; gap: 40px; align-items: center; }
+    .hero-copy { display: grid; gap: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .hint { font-size: 14px; color: var(--muted); }
+    .hero-art { position: relative; justify-self: center; width: min(240px, 64vw); aspect-ratio: 1; }
+    @media (min-width: 720px) { .hero-art { width: min(380px, 40vw); } }
+    .hero-art .blob { position: absolute; border-radius: 50%; }
+    .hero-art .b1 { inset: 0; background: var(--tint); }
+    .hero-art .b2 { width: 38%; height: 38%; right: -4%; bottom: 2%; background: var(--peach); }
+    .hero-art img { position: absolute; inset: 14%; width: 72%; height: 72%; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head { display: grid; gap: 12px; max-width: 640px; margin-bottom: 28px; }
+    .grid { display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 22px; display: grid; gap: 8px; align-content: start; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--tint); display: grid; place-items: center; margin-bottom: 6px; }
+    .icon svg { width: 24px; height: 24px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tag { justify-self: start; font: 600 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; background: var(--tint); color: var(--charcoal); }
+    .tag-open { background: var(--lime); }
+
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-left: 60px; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; left: 22px; top: 22px; width: 28px; height: 28px;
+      border-radius: 50%; background: var(--teal); color: var(--cream); font: 600 14px/28px var(--body); text-align: center; }
+
+    .band { background: var(--teal); color: var(--cream); border-radius: 28px; padding: 40px 28px; display: grid; gap: 18px; }
+    .band .lead { color: var(--cream); opacity: .88; }
+    .band ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .band li { display: flex; gap: 10px; align-items: flex-start; }
+    .band li svg { flex: none; width: 22px; height: 22px; stroke: var(--lime); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; }
+    .note { font-size: 14px; opacity: .85; }
+
+    .final { text-align: center; display: grid; gap: 18px; justify-items: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+    footer nav { display: flex; gap: 20px; }
+
+    @media (min-width: 720px) {
+      .hero { padding: 56px 0 80px; }
+      .hero .wrap { grid-template-columns: 1.15fr 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .band { grid-template-columns: 1fr 1fr; padding: 48px; align-items: center; }
+    }
+    @media (min-width: 1000px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-art img { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(-8px); } }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="MachaHub home">
+        <img src="logo/machahub-mark.svg" alt="" width="36" height="36" />
+        <span class="wordmark">Macha<span>Hub</span></span>
+      </a>
+      <a class="btn btn-primary btn-small" data-app-link href="#">Open the app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-top:24px">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Made for India</p>
+          <h1>Find your mate. Do more together.</h1>
+          <p class="lead">Starting with flatmates in Bengaluru, matched on how you actually live. Not on a listing, not by a broker. Activity mates, co-founders and travel mates are next.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" data-app-link href="#">Open the app</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <p class="hint">Free. Works in your phone's browser, and you can add it to your home screen like any app.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob b1"></div>
+          <div class="blob b2"></div>
+          <img src="logo/machahub-mark.svg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section id="mates" style="padding-top:8px">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">One app, four kinds of mates</p>
+          <h2>Whoever you're looking for</h2>
+        </div>
+        <div class="grid grid-4">
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5h-6v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></div>
+            <span class="tag tag-open">Open now</span>
+            <h3>Flatmate</h3>
+            <p>Match on sleep, cleanliness, food, guests and budget. Then split bills, rent and chores in the app.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+            <span class="tag">Coming soon</span>
+            <h3>Activity mate</h3>
+            <p>Badminton, cricket, the gym, a trek or a movie. Find people at your level, near you, free when you are.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <span class="tag">Coming soon</span>
+            <h3>Co-founder</h3>
+            <p>Someone whose skills, commitment and way of working fit yours. Then try building together before you commit.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></div>
+            <span class="tag">Coming soon</span>
+            <h3>Travel mate</h3>
+            <p>Same place, same dates, same budget. Plan the days, share the packing list and split the costs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Quick to start, honest about what matters</h2>
+        </div>
+        <div class="grid grid-3 steps">
+          <div class="card step">
+            <h3>Tell us how you live</h3>
+            <p>A few quick questions, one decision per screen. Mark each answer Flexible, Important or a Dealbreaker.</p>
+          </div>
+          <div class="card step">
+            <h3>See who fits</h3>
+            <p>Dealbreakers are respected on both sides. Every match shows why: both answers side by side, not just a percentage.</p>
+          </div>
+          <div class="card step">
+            <h3>Say hi and get going</h3>
+            <p>Chat inside the app without sharing your number. Then plan, split and keep track together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="wrap">
+        <div class="band">
+          <div style="display:grid;gap:14px">
+            <h2>People, not property</h2>
+            <p class="lead">No listings feed, no brokers, no landlord accounts. MachaHub is about who you share your life with.</p>
+          </div>
+          <div style="display:grid;gap:14px">
+            <ul>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Your number stays private. Chat in the app, and block or report anyone in two taps.</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Your chats are private. We only open a chat if someone reports it.</span></li>
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Government-backed ID checks with DigiLocker are coming soon. Until then, every profile says clearly that it isn't verified yet.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap final">
+        <img src="logo/machahub-mark.svg" alt="" width="72" height="72" />
+        <h2>Ready to find your mate?</h2>
+        <p class="lead">Open MachaHub on your phone and add it to your home screen.</p>
+        <a class="btn btn-primary" data-app-link href="#">Open the app</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> MachaHub</span>
+      <nav aria-label="Legal">
+        <a href="privacy/">Privacy</a>
+        <a href="terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // The app lives on the app. subdomain of whatever domain serves this page (decided 6 Dec 2026), so this works
+    // before and after the domain is bought. On this computer it points at the local web app (npm run serve:web).
+    (function () {
+      var h = location.hostname;
+      var local = h === 'localhost' || h === '127.0.0.1';
+      var base = local ? 'http://localhost:8090' : 'https://app.' + h.replace(/^www\./, '');
+      document.querySelectorAll('[data-app-link]').forEach(function (a) {
+        a.href = base + (a.getAttribute('data-path') || '/');
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

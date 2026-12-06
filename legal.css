@@ -1,0 +1,36 @@
+/* Privacy and terms pages. Colours from brand/tokens.json; light only, like the landing page. */
+:root {
+  --teal: #146C68; --cream: #F8F3E9; --charcoal: #243B3A; --card: #FFFFFF; --muted: #5A6B69; --line: #E2DACB; --tint: #E3EFEC; --lime: #D8E875;
+  --heading: 'Poppins', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--charcoal); font: 400 16px/1.65 var(--body); }
+a { color: var(--teal); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--charcoal); }
+.wordmark { font: 700 20px/1 var(--heading); letter-spacing: -0.02em; }
+.wordmark span { color: var(--teal); }
+
+.doc { padding-top: 32px; padding-bottom: 56px; }
+h1, h2, h3 { font-family: var(--heading); letter-spacing: -0.01em; line-height: 1.25; }
+h1 { font-size: clamp(30px, 6vw, 40px); margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 40px 0 10px; scroll-margin-top: 16px; }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.meta { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.note { background: var(--tint); border-radius: 14px; padding: 12px 16px; font-size: 15px; }
+.toc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 20px; margin: 16px 0 8px; }
+.toc ol { margin: 0; columns: 2 220px; column-gap: 24px; }
+.toc li { margin-bottom: 4px; break-inside: avoid; font-size: 15px; }
+
+footer { border-top: 1px solid var(--line); padding: 24px 0 36px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+footer nav { display: flex; gap: 20px; }
+footer a { color: var(--muted); }
