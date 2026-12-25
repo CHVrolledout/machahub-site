@@ -13,6 +13,20 @@
   <meta property="og:url" content="https://machahub.org/" />
   <link rel="canonical" href="https://machahub.org/" />
   <meta property="og:image" content="https://machahub.org/icons/icon-512.png" />
+  <script>
+    // What's new, for 30 days (India time) after a mate launches: one line above the heading for the newest, and a "New" tag
+    // on each new mate's card. Decided before the page is drawn so nothing jumps; without this script neither shows.
+    // Activity mate's date is written here. The others need a launch date in my_open_mates' answer (see the script at the end).
+    var launched = { activity: '2026-12-23T00:00:00+05:30' };
+    function showNew() {
+      var day = 864e5, india = 198e5, start = function (m) { return Math.floor((Date.parse(launched[m]) + india) / day) * day - india; };
+      var fresh = Object.keys(launched).filter(function (m) { return Date.now() < start(m) + 30 * day; })
+        .sort(function (a, b) { return Date.parse(launched[b]) - Date.parse(launched[a]); });
+      document.documentElement.setAttribute('data-new', fresh.join(' '));
+      document.documentElement.setAttribute('data-news', fresh[0] || '');
+    }
+    showNew();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
@@ -60,6 +74,13 @@
     .hero { padding: 32px 0 56px; }
     .hero .wrap { display: grid; gap: 40px; align-items: center; }
     .hero-copy { display: grid; gap: 20px; }
+    .news { display: none; justify-self: start; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--line); font: 600 15px/1.4 var(--body); color: var(--teal); text-decoration: none; }
+    @media (max-width: 374px) { .news { gap: 8px; padding: 10px 12px; font-size: 13px; } }
+    .news:hover { border-color: var(--teal); }
+    .news:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .news svg { flex: none; width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    [data-news=activity] .news-activity, [data-news=travel] .news-travel, [data-news=cofounder] .news-cofounder { display: inline-flex; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
     .hint { font-size: 14px; color: var(--muted); }
     .hero-art { position: relative; justify-self: center; width: min(240px, 64vw); aspect-ratio: 1; }
@@ -79,6 +100,9 @@
     .mate { text-decoration: none; padding: 0 22px 20px; overflow: hidden; transition: border-color .15s; }
     .mate:hover { border-color: var(--teal); }
     .mate:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .mate-name { display: flex; align-items: center; gap: 10px; }
+    .new { display: none; font: 600 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; background: var(--lime); color: var(--charcoal); }
+    [data-new~=activity] .new-activity, [data-new~=travel] .new-travel, [data-new~=cofounder] .new-cofounder { display: inline-block; }
     .art { width: 100%; height: auto; }
     .mate .art { width: calc(100% + 44px); max-width: none; height: 128px; margin: 0 -22px 10px; object-fit: contain; object-position: bottom; }
     .art-flatmate, .art-travel { background: var(--tint); } .art-activity, .art-cofounder { background: #FFE7E2; } .art-flat { background: #EEF3C4; }
@@ -142,6 +166,9 @@
     <section class="hero" style="padding-top:24px">
       <div class="wrap">
         <div class="hero-copy">
+          <a class="news news-activity" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start"><span>New: Activity mate is here. Find people to play and go out with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="news news-travel" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start"><span>New: Travel mate is here. Find someone for your next trip</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="news news-cofounder" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start"><span>New: Co-founder is here. Find someone to build with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <h1>Find your mate. Do more together.</h1>
           <p class="lead">Flatmates in Bengaluru, matched on how you actually live. Not on a listing, not by a broker. And people to play and go out with, near you.<span data-mate="travel" hidden> Someone for your next trip.</span><span data-mate="cofounder" hidden> Someone to build with.</span></p>
           <div class="cta-row">
@@ -173,19 +200,19 @@
           </a>
           <a class="card mate" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start">
             <img class="art art-activity" src="art/activity.svg" alt="" width="320" height="104" />
-            <h3>Activity mate</h3>
+            <div class="mate-name"><h3>Activity mate</h3><span class="new new-activity">New</span></div>
             <p>Badminton, chess, the gym, a food walk or a movie. Find people near you who are free when you are.</p>
             <span class="go">Find people to play with <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="card mate" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start" data-mate="travel" hidden>
             <img class="art art-travel" src="art/travel.svg" alt="" width="320" height="104" />
-            <h3>Travel mate</h3>
+            <div class="mate-name"><h3>Travel mate</h3><span class="new new-travel">New</span></div>
             <p>Same place, same dates, a budget that fits. Plan the days, share the packing list and split the costs.</p>
             <span class="go">Find a travel mate <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="card mate" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start" data-mate="cofounder" hidden>
             <img class="art art-cofounder" src="art/cofounder.svg" alt="" width="320" height="104" />
-            <h3>Co-founder</h3>
+            <div class="mate-name"><h3>Co-founder</h3><span class="new new-cofounder">New</span></div>
             <p>Someone whose skills, commitment and way of working fit yours. Try building together before you commit.</p>
             <span class="go">Find a co-founder <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
@@ -284,12 +311,15 @@
       });
       // Travel mate and Co-founder appear here when an admin launches them (docs/mate-launch-contract.md), with no new deploy.
       // The key is the public one the app uses too. No answer: the page simply doesn't name them.
+      // If the answer ever carries launched_at, a new launch also gets its tag and the line. It doesn't today.
       fetch('https://cyxrknyqvjzouklcuixc.supabase.co/rest/v1/rpc/my_open_mates', {
         method: 'POST', headers: { apikey: 'sb_publishable_ub7sqUi5kg_K6yOfuz7PqQ_tLf438Fd', 'Content-Type': 'application/json' }, body: '{}'
       }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
         rows.forEach(function (m) {
           document.querySelectorAll('[data-mate="' + m.mate + '"]').forEach(function (el) { el.hidden = false; });
+          if (/^(travel|cofounder)$/.test(m.mate) && Date.parse(m.launched_at)) launched[m.mate] = m.launched_at;
         });
+        showNew();
       }).catch(function () {});
       document.getElementById('year').textContent = new Date().getFullYear();
     })();
