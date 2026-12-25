@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 104" fill="none"><g transform="translate(122 68) scale(0.82)"><g transform="translate(0 0)">
+  <path d="M-23 42C-23 24-13 17 0 17S23 24 23 42Z" fill="#146C68"/><rect x="-5" y="8" width="10" height="13" rx="5" fill="#E8B48F"/>
+  <circle cx="0" cy="-2" r="14" fill="#E8B48F"/><path d="M-14 14C-19 2-18-18.500 0-18.500S19 2 14 14L10 12C14 2 13-7 5-10-3-8-10-7-11-2-12 4-12 8-10 12Z" fill="#5A3527"/>
+  <circle cx="-5" cy="-1" r="1.5" fill="#243B3A"/><circle cx="5" cy="-1" r="1.5" fill="#243B3A"/>
+  <path d="M-4.500 4.500Q0 8.500 4.500 4.500" fill="none" stroke="#243B3A" stroke-width="1.6" stroke-linecap="round"/></g></g><g transform="translate(198 68) scale(0.82)"><g transform="translate(0 0)">
+  <path d="M-23 42C-23 24-13 17 0 17S23 24 23 42Z" fill="#FF705E"/><rect x="-5" y="8" width="10" height="13" rx="5" fill="#B9805A"/>
+  <circle cx="0" cy="-2" r="14" fill="#B9805A"/><path d="M-14.500-3C-15-14-8-18.500 1-18.500 10-18.500 15.500-12 14.500-3 12-8 8-10.500 2-10.500-5-10.500-11-9-14.500-3Z" fill="#243B3A"/>
+  <circle cx="-5" cy="-1" r="1.5" fill="#243B3A"/><circle cx="5" cy="-1" r="1.5" fill="#243B3A"/>
+  <path d="M-4.500 4.500Q0 8.500 4.500 4.500" fill="none" stroke="#243B3A" stroke-width="1.6" stroke-linecap="round"/></g></g>
+  <path d="M76 98H244" stroke="#5A6B69" stroke-width="5" stroke-linecap="round"/>
+  <path d="M141 70H179L183 95H137Z" fill="#0F5450"/><circle cx="160" cy="82" r="3.500" fill="#D8E875"/>
+  <g transform="translate(270 52)"><rect x="-22" y="-30" width="44" height="60" rx="8" fill="#FFFFFF" stroke="#E2DACB" stroke-width="1.500"/>
+    <rect x="-15" y="-21" width="11" height="11" rx="3" fill="#146C68"/><rect x="-15" y="-4" width="11" height="11" rx="3" fill="#146C68"/><rect x="-14" y="14" width="9" height="9" rx="3" fill="none" stroke="#146C68" stroke-width="2"/>
+    <path d="M2-15H15M2 2H15M2 18.500H11" stroke="#E2DACB" stroke-width="3.500" stroke-linecap="round"/></g>
+  <g transform="translate(50 60)"><path d="M-24-15H-6A7 7 0 1 1 6-15H8V21H-24Z" fill="#FF705E" transform="translate(-4 0)"/></g><g transform="translate(74 60)"><path d="M-10-15H20V21H-10V9A7 7 0 1 0-10-3Z" fill="#146C68"/></g><g transform="translate(160 32)"><path d="M0-22A15 15 0 0 0-8 5.500V10H8V5.500A15 15 0 0 0 0-22Z" fill="#D8E875" stroke="#243B3A" stroke-width="2.200" stroke-linejoin="round"/><path d="M-5 15H5" stroke="#243B3A" stroke-width="3" stroke-linecap="round"/><path d="M-24-8H-30M24-8H30M-18-24-22-28M18-24 22-28" stroke="#5A6B69" stroke-width="2.600" stroke-linecap="round"/></g></svg>
