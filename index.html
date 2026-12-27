@@ -16,7 +16,8 @@
   <script>
     // What's new, for 30 days (India time) after a mate launches: one line above the heading for the newest, and a "New" tag
     // on each new mate's card. Decided before the page is drawn so nothing jumps; without this script neither shows.
-    // Activity mate's date is written here. The others need a launch date in my_open_mates' answer (see the script at the end).
+    // Activity mate's date is written here, so it needs no answer from the server. Launch dates come from launched_mates (see the
+    // script at the end).
     var launched = { activity: '2026-12-23T00:00:00+05:30' };
     function showNew() {
       var day = 864e5, india = 198e5, start = function (m) { return Math.floor((Date.parse(launched[m]) + india) / day) * day - india; };
@@ -60,6 +61,12 @@
     .brand img { width: 36px; height: 36px; }
     .wordmark { font: 700 22px/1 var(--heading); letter-spacing: -0.02em; }
     .wordmark span { color: var(--teal); }
+    header .btn { flex: none; }
+    @media (max-width: 359px) {
+      header .wrap { padding: 0 16px; gap: 8px; }
+      .brand { gap: 8px; } .brand img { width: 32px; height: 32px; } .wordmark { font-size: 20px; }
+      header .btn { padding: 0 14px; font-size: 14px; }
+    }
 
     /* Buttons */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px;
@@ -158,7 +165,7 @@
         <img src="logo/machahub-mark.svg" alt="" width="36" height="36" />
         <span class="wordmark">Macha<span>Hub</span></span>
       </a>
-      <a class="btn btn-primary btn-small" data-app-link href="https://app.machahub.org/">Open the app</a>
+      <a class="btn btn-primary btn-small" data-count="open_top" data-app-link href="https://app.machahub.org/">Open the app</a>
     </div>
   </header>
 
@@ -166,14 +173,15 @@
     <section class="hero" style="padding-top:24px">
       <div class="wrap">
         <div class="hero-copy">
-          <a class="news news-activity" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start"><span>New: Activity mate is here. Find people to play and go out with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="news news-travel" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start"><span>New: Travel mate is here. Find someone for your next trip</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="news news-cofounder" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start"><span>New: Co-founder is here. Find someone to build with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="news news-activity" data-count="news" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start"><span>New: Activity mate is here. Find people to play and go out with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="news news-travel" data-count="news" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start"><span>New: Travel mate is here. Find someone for your next trip</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="news news-cofounder" data-count="news" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start"><span>New: Co-founder is here. Find someone to build with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <h1>Find your mate. Do more together.</h1>
-          <p class="lead">Flatmates in Bengaluru, matched on how you actually live. Not on a listing, not by a broker. And people to play and go out with, near you.<span data-mate="travel" hidden> Someone for your next trip.</span><span data-mate="cofounder" hidden> Someone to build with.</span></p>
+          <p class="lead"><span data-without="pg_rooms">Flatmates</span><span data-feature="pg_rooms" hidden>Flatmates and PG roommates</span> in Bengaluru, matched on how you actually live. Not on a listing, not by a broker. And people to play and go out with, near you.<span data-mate="travel" hidden> Someone for your next trip.</span><span data-mate="cofounder" hidden> Someone to build with.</span></p>
+          <p data-feature="pg_rooms" hidden>Free bed in your PG room? Choose who you share it with.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" data-app-link href="https://app.machahub.org/">Open the app</a>
-            <a class="btn btn-ghost" href="#how">How it works</a>
+            <a class="btn btn-primary" data-count="open_hero" data-app-link href="https://app.machahub.org/">Open the app</a>
+            <a class="btn btn-ghost" data-count="how" href="#how">How it works</a>
           </div>
           <p class="hint">Free. Works in your phone's browser, and you can add it to your home screen like any app.</p>
         </div>
@@ -192,25 +200,25 @@
           <h2>Whoever you're looking for</h2>
         </div>
         <div class="grid grid-mates">
-          <a class="card mate" data-app-link data-path="/" href="https://app.machahub.org/">
+          <a class="card mate" data-count="flatmate" data-app-link data-path="/" href="https://app.machahub.org/">
             <img class="art art-flatmate" src="art/flatmate.svg" alt="" width="320" height="104" />
             <h3>Flatmate</h3>
-            <p>Match on sleep, cleanliness, food, guests and budget. Now in Bengaluru.</p>
-            <span class="go">Find a flatmate <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <p><span data-feature="pg_rooms" hidden>For a flat or a PG room. </span>Match on sleep, cleanliness, food, guests and budget. Now in Bengaluru.</p>
+            <span class="go"><span>Find a flatmate<span data-feature="pg_rooms" hidden> or PG roommate</span></span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="card mate" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start">
+          <a class="card mate" data-count="activity" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start">
             <img class="art art-activity" src="art/activity.svg" alt="" width="320" height="104" />
             <div class="mate-name"><h3>Activity mate</h3><span class="new new-activity">New</span></div>
             <p>Badminton, chess, the gym, a food walk or a movie. Find people near you who are free when you are.</p>
             <span class="go">Find people to play with <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="card mate" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start" data-mate="travel" hidden>
+          <a class="card mate" data-count="travel" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start" data-mate="travel" hidden>
             <img class="art art-travel" src="art/travel.svg" alt="" width="320" height="104" />
             <div class="mate-name"><h3>Travel mate</h3><span class="new new-travel">New</span></div>
             <p>Same place, same dates, a budget that fits. Plan the days, share the packing list and split the costs.</p>
             <span class="go">Find a travel mate <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="card mate" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start" data-mate="cofounder" hidden>
+          <a class="card mate" data-count="cofounder" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start" data-mate="cofounder" hidden>
             <img class="art art-cofounder" src="art/cofounder.svg" alt="" width="320" height="104" />
             <div class="mate-name"><h3>Co-founder</h3><span class="new new-cofounder">New</span></div>
             <p>Someone whose skills, commitment and way of working fit yours. Try building together before you commit.</p>
@@ -232,7 +240,7 @@
               <li>Split expenses</li><li>Rent reminders</li><li>Bills</li><li>Chores rota</li><li>Shopping list</li>
               <li>Maid and cook attendance</li><li>Deposit and move-out</li><li>Rent receipts for HRA</li>
             </ul>
-            <a class="btn btn-primary" style="justify-self:start" data-app-link href="https://app.machahub.org/">Set up your flat</a>
+            <a class="btn btn-primary" style="justify-self:start" data-count="flat" data-app-link href="https://app.machahub.org/">Set up your flat</a>
           </div>
         </div>
       </div>
@@ -251,7 +259,7 @@
           </div>
           <div class="card step">
             <h3>See who fits</h3>
-            <p>Your dealbreakers count, and so do theirs. Every match says why you fit, not just a percentage.</p>
+            <p>Your dealbreakers count, and so do theirs. Every match says why you fit, with the photos people chose to add.</p>
           </div>
           <div class="card step">
             <h3>Say hi and get going</h3>
@@ -284,7 +292,7 @@
         <img src="logo/machahub-mark.svg" alt="" width="72" height="72" />
         <h2>Ready to find your mate?</h2>
         <p class="lead">Open MachaHub on your phone and add it to your home screen.</p>
-        <a class="btn btn-primary" data-app-link href="https://app.machahub.org/">Open the app</a>
+        <a class="btn btn-primary" data-count="open_end" data-app-link href="https://app.machahub.org/">Open the app</a>
       </div>
     </section>
   </main>
@@ -311,16 +319,63 @@
       });
       // Travel mate and Co-founder appear here when an admin launches them (docs/mate-launch-contract.md), with no new deploy.
       // The key is the public one the app uses too. No answer: the page simply doesn't name them.
-      // If the answer ever carries launched_at, a new launch also gets its tag and the line. It doesn't today.
-      fetch('https://cyxrknyqvjzouklcuixc.supabase.co/rest/v1/rpc/my_open_mates', {
-        method: 'POST', headers: { apikey: 'sb_publishable_ub7sqUi5kg_K6yOfuz7PqQ_tLf438Fd', 'Content-Type': 'application/json' }, body: '{}'
-      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+      function call(name, body) {
+        return fetch('https://cyxrknyqvjzouklcuixc.supabase.co/rest/v1/rpc/' + name, {
+          method: 'POST', headers: { apikey: 'sb_publishable_ub7sqUi5kg_K6yOfuz7PqQ_tLf438Fd', 'Content-Type': 'application/json' },
+          body: JSON.stringify(body), keepalive: true
+        });
+      }
+      function ask(name, then) {
+        call(name, {}).then(function (r) { return r.ok ? r.json() : []; }).then(then).catch(function () {});
+      }
+      ask('my_open_mates', function (rows) {
         rows.forEach(function (m) {
           document.querySelectorAll('[data-mate="' + m.mate + '"]').forEach(function (el) { el.hidden = false; });
-          if (/^(travel|cofounder)$/.test(m.mate) && Date.parse(m.launched_at)) launched[m.mate] = m.launched_at;
+        });
+      });
+      // A part of a mate that an admin switched on for everyone (PG roommates): its words show, and the ones they replace go.
+      // Switched off again, or no answer: the page reads as before. The share preview can't change by itself: see build.sh.
+      ask('launched_features', function (rows) {
+        rows.forEach(function (f) {
+          document.querySelectorAll('[data-feature="' + f.feature + '"]').forEach(function (el) { el.hidden = false; });
+          document.querySelectorAll('[data-without="' + f.feature + '"]').forEach(function (el) { el.hidden = true; });
+        });
+      });
+      // A launch in the last 30 days also gets the "New" tag, and the newest one the line at the top.
+      ask('launched_mates', function (rows) {
+        rows.forEach(function (m) {
+          if (/^(activity|travel|cofounder)$/.test(m.mate) && Date.parse(m.launched_at)) launched[m.mate] = m.launched_at;
         });
         showNew();
-      }).catch(function () {});
+      });
+      // Counting visits and presses, as daily totals (docs/product-numbers.md): "someone came from Google", "someone pressed How it
+      // works". No cookie, nothing kept in the browser, nothing about the visitor sent. It runs after the page is ready, and if it
+      // fails nothing happens. Not on this computer, and not for robots, including our own tests.
+      function count(what, from) { try { call('site_visit', from ? { p_what: what, p_from: from } : { p_what: what }).catch(function () {}); } catch (e) {} }
+      function cameFrom() {
+        var tag = (/[?&]utm_source=([a-z]+)/i.exec(location.search) || [])[1], host = '';
+        try { host = new URL(document.referrer).hostname; } catch (e) {}
+        var said = (tag || host).toLowerCase(), known = { instagram: /instagram/, whatsapp: /whatsapp|^wa\.me$/, facebook: /facebook|(^|\.)fb\./, youtube: /youtube|youtu\.be/,
+          linkedin: /linkedin|lnkd\.in/, x: /^(x|twitter)$|(^|\.)(x|twitter)\.com$|^t\.co$/, reddit: /reddit/, google: /(^|\.)google(\.|$)|googlequicksearchbox/,
+          search: /(^|\.)(bing|duckduckgo|yahoo|ecosia|brave)\./, app: /^app\.machahub\.org$/ };
+        for (var k in known) if (known[k].test(said)) return k;
+        if (/Instagram/.test(navigator.userAgent)) return 'instagram';  // its own browser doesn't always say
+        return said ? 'other' : 'direct';
+      }
+      if (!local && !navigator.webdriver && !/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent)) {
+        var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, own = false;
+        try { own = new URL(document.referrer).hostname === h; } catch (e) {}
+        // A reload, the back button, or coming back from Privacy or Terms is the same visit.
+        if (!own && nav.type !== 'reload' && nav.type !== 'back_forward') {
+          var visit = function () { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', visit); count('visit', cameFrom()); } };
+          var ready = function () { setTimeout(function () { document.addEventListener('visibilitychange', visit); visit(); }, 500); };
+          if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+        }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('[data-count]');
+          if (a) count(a.getAttribute('data-count'));
+        });
+      }
       document.getElementById('year').textContent = new Date().getFullYear();
     })();
   </script>
