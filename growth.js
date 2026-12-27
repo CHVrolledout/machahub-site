@@ -60,16 +60,17 @@
       among what people want. Two kinds:
         real   people on MachaHub want this now (the server only names what five or more picked), with where people are
         not    an invitation that says nothing about who is here
+      india: Flatmate is open to everyone in all of India (the flatmate_india switch), not only in Bengaluru.
       Each is { real, head, big, foot, art }. */
-  function wants(t) {
+  function wants(t, india) {
     if (!t || typeof t !== 'object') return [];
     var known = function (list) { return (Array.isArray(list) ? list : []).filter(function (a) { return a && typeof a.key === 'string' && typeof a.name === 'string' && a.name.trim(); }); };
     var say = function (a, i) { return Object.prototype.hasOwnProperty.call(SAY, a.key) ? SAY[a.key][i] : i ? a.name.trim() : 'find people for ' + a.name.trim(); };
     var where = places(t.cities, t.other_cities);
     var real = known(t.picked).map(function (a) { return { art: picture(a.key), real: true, head: 'People here want to', big: say(a, 0), foot: where }; });
     var open = known(t.more).map(function (a) { return { art: picture(a.key), real: false, head: 'Into', big: say(a, 1) + '?', foot: 'Find your people.' }; });
-    if (t.flatmate === true) real.splice(1, 0, { art: 'flatmate', real: true, head: 'People here want to', big: 'find a flatmate', foot: 'in Bengaluru' });
-    else if (real.length || open.length) open.splice(1, 0, { art: 'flatmate', real: false, head: 'Looking for', big: 'a flatmate?', foot: 'Find your mate in Bengaluru.' });
+    if (t.flatmate === true) real.splice(1, 0, { art: 'flatmate', real: true, head: 'People here want to', big: 'find a flatmate', foot: india ? where : 'in Bengaluru' });
+    else if (real.length || open.length) open.splice(1, 0, { art: 'flatmate', real: false, head: 'Looking for', big: 'a flatmate?', foot: india ? 'Find your mate, anywhere in India.' : 'Find your mate in Bengaluru.' });
     var out = [];
     for (var i = 0; i < Math.max(real.length, open.length); i++) { if (real[i]) out.push(real[i]); if (open[i]) out.push(open[i]); }
     return out;

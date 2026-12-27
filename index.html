@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MachaHub: find your mate</title>
-  <meta name="description" content="Find flatmates in Bengaluru matched on how you live, and people near you to play and go out with. Split bills, rent and chores in the same app. Free." />
+  <meta name="description" content="Find flatmates across India matched on how you live, and people near you to play and go out with. Split bills, rent and chores in the same app. Free." />
   <meta name="theme-color" content="#F8F3E9" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta property="og:title" content="MachaHub: find your mate" />
-  <meta property="og:description" content="Find flatmates in Bengaluru matched on how you live, and people near you to play and go out with. Split bills, rent and chores in the same app. Free." />
+  <meta property="og:description" content="Find flatmates across India matched on how you live, and people near you to play and go out with. Split bills, rent and chores in the same app. Free." />
   <meta property="og:url" content="https://machahub.org/" />
   <link rel="canonical" href="https://machahub.org/" />
   <meta property="og:image" content="https://machahub.org/icons/icon-512.png" />
@@ -19,6 +19,7 @@
     // Activity mate's date is written here, so it needs no answer from the server. Launch dates come from launched_mates (see the
     // script at the end).
     var launched = { activity: '2026-12-23T00:00:00+05:30' };
+    var india = false; // Flatmate across India is on for everyone
     function showNew() {
       var day = 864e5, india = 198e5, start = function (m) { return Math.floor((Date.parse(launched[m]) + india) / day) * day - india; };
       var fresh = Object.keys(launched).filter(function (m) { return Date.now() < start(m) + 30 * day; })
@@ -251,7 +252,7 @@
           <a class="news news-travel" data-count="news" data-app-link data-path="/travel/start" href="https://app.machahub.org/travel/start"><span>New: Travel mate is here. Find someone for your next trip</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="news news-cofounder" data-count="news" data-app-link data-path="/cofounder/start" href="https://app.machahub.org/cofounder/start"><span>New: Co-founder is here. Find someone to build with</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <h1>Find your mate. Do more together.</h1>
-          <p class="lead"><span data-without="pg_rooms">Flatmates</span><span data-feature="pg_rooms" hidden>Flatmates and PG roommates</span> in Bengaluru, matched on how you actually live. Not on a listing, not by a broker. And people to play and go out with, near you.<span data-mate="travel" hidden> Someone for your next trip.</span><span data-mate="cofounder" hidden> Someone to build with.</span></p>
+          <p class="lead"><span data-without="pg_rooms">Flatmates</span><span data-feature="pg_rooms" hidden>Flatmates and PG roommates</span> <span data-without="flatmate_india">in Bengaluru</span><span data-feature="flatmate_india" hidden>across India</span>, matched on how you actually live. Not on a listing, not by a broker. And people to play and go out with, near you.<span data-mate="travel" hidden> Someone for your next trip.</span><span data-mate="cofounder" hidden> Someone to build with.</span></p>
           <p data-feature="pg_rooms" hidden>Free bed in your PG room? Choose who you share it with.</p>
           <div class="cta-row">
             <a class="btn btn-primary" data-count="open_hero" data-app-link href="https://app.machahub.org/">Open the app</a>
@@ -323,7 +324,7 @@
           <a class="card mate" data-count="flatmate" data-app-link data-path="/" href="https://app.machahub.org/">
             <img class="art art-flatmate" src="art/flatmate.svg" alt="" width="320" height="104" />
             <h3>Flatmate</h3>
-            <p><span data-feature="pg_rooms" hidden>For a flat or a PG room. </span>Match on sleep, cleanliness, food, guests and budget. Now in Bengaluru.</p>
+            <p><span data-feature="pg_rooms" hidden>For a flat or a PG room. </span>Match on sleep, cleanliness, food, guests and budget. <span data-without="flatmate_india">Now in Bengaluru.</span><span data-feature="flatmate_india" hidden>Anywhere in India.</span></p>
             <span class="go"><span>Find a flatmate<span data-feature="pg_rooms" hidden> or PG roommate</span></span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="card mate" data-count="activity" data-app-link data-path="/activity/start" href="https://app.machahub.org/activity/start">
@@ -463,7 +464,7 @@
         }
       }
       // Names come from the database, so they go in as text, never as HTML.
-      var list = g ? machaGrowth.wants(numbers) : [], want = $('#want');
+      var list = g ? machaGrowth.wants(numbers, india) : [], want = $('#want');
       want.hidden = list.length < 2;
       if (want.hidden) return;
       var on = 0, words = $('.words'), pics = $('.pics'), pause = $('.pause');
@@ -508,17 +509,18 @@
         });
       }
       function ask(name, then) {
-        call(name, {}).then(function (r) { return r.ok ? r.json() : []; }).then(then).catch(function () {});
+        return call(name, {}).then(function (r) { return r.ok ? r.json() : []; }).then(then).catch(function () {});
       }
       ask('my_open_mates', function (rows) {
         rows.forEach(function (m) {
           document.querySelectorAll('[data-mate="' + m.mate + '"]').forEach(function (el) { el.hidden = false; });
         });
       });
-      // A part of a mate that an admin switched on for everyone (PG roommates): its words show, and the ones they replace go.
+      // Something an admin switched on for everyone (PG roommates, Flatmate across India): its words show, and the ones they replace go.
       // Switched off again, or no answer: the page reads as before. The share preview can't change by itself: see build.sh.
-      ask('launched_features', function (rows) {
+      var switches = ask('launched_features', function (rows) {
         rows.forEach(function (f) {
+          if (f.feature === 'flatmate_india') india = true;
           document.querySelectorAll('[data-feature="' + f.feature + '"]').forEach(function (el) { el.hidden = false; });
           document.querySelectorAll('[data-without="' + f.feature + '"]').forEach(function (el) { el.hidden = true; });
         });
@@ -532,7 +534,8 @@
       });
       // How many people have joined, where, and what they want to do: made once a night, the same for everyone who looks.
       // A slow answer for someone already reading further down is left out: it would push the page away under them.
-      ask('site_today', function (t) { if (document.getElementById('today').getBoundingClientRect().top >= 0) showToday(t); });
+      // After the switches, because its moving words say where you can find a flatmate.
+      switches.then(function () { ask('site_today', function (t) { if (document.getElementById('today').getBoundingClientRect().top >= 0) showToday(t); }); });
       // Counting visits and presses, as daily totals (docs/product-numbers.md): "someone came from Google", "someone pressed How it
       // works". No cookie, nothing kept in the browser, nothing about the visitor sent. It runs after the page is ready, and if it
       // fails nothing happens. Not on this computer, and not for robots, including our own tests.
