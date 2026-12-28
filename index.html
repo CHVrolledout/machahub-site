@@ -172,7 +172,6 @@
     .track div { height: 100%; border-radius: 999px; background: var(--lime); }
     .flag { position: absolute; right: -40px; bottom: -2px; width: 34px; height: 76px; }
     .track p { position: absolute; right: -40px; top: 24px; font: 600 15px/1 var(--body); white-space: nowrap; }
-    .here-foot { font-size: 13px; line-height: 1.5; color: var(--cream); }
 
     .today-two { display: grid; gap: 14px; }
     .want { position: relative; background: #FFE7E2; border-radius: 28px; padding: 26px 22px 24px; display: grid; gap: 4px; overflow: hidden; }
@@ -207,7 +206,7 @@
       .today { padding-bottom: 64px; }
       .here { padding: 48px 48px 40px; gap: 30px; }
       .here-top { grid-template-columns: 1.15fr 1fr; align-items: end; gap: 24px 48px; }
-      .here-act { grid-template-columns: auto 1fr; align-items: baseline; gap: 8px 32px; } .here-act, .has-bar .here-act { margin-top: 0; } .here-foot { justify-self: end; }
+      .here-act { grid-template-columns: auto 1fr; align-items: baseline; gap: 8px 32px; } .here-act, .has-bar .here-act { margin-top: 0; }
       .goal { font-size: 30px; }
       .today-two:has(.want:not([hidden])) { grid-template-columns: 1.1fr 1fr; }
       .want[hidden] + .look { grid-template-columns: 1fr auto; align-items: end; } .want[hidden] + .look .look-copy { padding-bottom: 28px; } .want[hidden] + .look img { width: 270px; height: 184px; margin-right: 60px; }
@@ -288,7 +287,6 @@
           </div>
           <div class="here-act">
             <p class="goal"><i></i><span></span></p>
-            <p class="here-foot">Real numbers, updated once a day. Our own team and testers aren't counted.</p>
           </div>
         </div>
         <div class="today-two">
@@ -430,7 +428,7 @@
 
   <script src="growth.js"></script>
   <script>
-    /* Draws "Where we are" from the server's nightly answer (site_today): { people, cities, other_cities, flatmate, picked, more }.
+    /* Draws "Where we are" from the server's answer (site_today; people every hour, the rest once a night): { people, cities, other_cities, flatmate, picked, more }.
        No answer, or an odd one: the page says only "nothing to install". What it says is decided in growth.js. */
     function showToday(numbers) {
       numbers = numbers && typeof numbers === 'object' ? numbers : {};
@@ -532,7 +530,7 @@
         });
         showNew();
       });
-      // How many people have joined, where, and what they want to do: made once a night, the same for everyone who looks.
+      // How many people have joined, where, and what they want to do: people counted every hour, the rest once a night, the same for everyone who looks.
       // A slow answer for someone already reading further down is left out: it would push the page away under them.
       // After the switches, because its moving words say where you can find a flatmate.
       switches.then(function () { ask('site_today', function (t) { if (document.getElementById('today').getBoundingClientRect().top >= 0) showToday(t); }); });

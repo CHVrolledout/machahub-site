@@ -1,6 +1,6 @@
 /* What the "Where we are" part of the main page says for a given number of people: the heading, the goal and how full the
    bar is. One plain function, so the page and its test use the same rules (growth.test.mjs). Agreed with Hima, 27 Dec 2026.
-   Also what the moving words say (wants), from the server's nightly answer (site_today, 20261230000100_site_today.sql).
+   Also what the moving words say (wants), from the server's answer, worked out once a night (site_today, 20261230000100_site_today.sql).
    Anything missing or odd gives null or an empty list: then the page doesn't mention it at all. */
 (function (root) {
   var GOALS = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000];
